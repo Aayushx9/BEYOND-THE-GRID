@@ -1,0 +1,7 @@
+{
+  "name": "beyond-the-grid-deck",
+  "private": true,
+  "description": "Builds BEYOND_THE_GRID.pptx from results/ (run build_cover_data.py first)",
+  "scripts": { "build": "node build_deck.js" },
+  "dependencies": { "pptxgenjs": "^3.12.0" }
+}

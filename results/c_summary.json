@@ -1,0 +1,38 @@
+{
+ "circuits_analysed": 19,
+ "races_in_circuit_table": 190,
+ "slope_spread_sd": 0.06958319637256809,
+ "slope_permutation_p": 0.204,
+ "circuit_feature_corr_with_slope": {
+  "turns": {
+   "rho": -0.1084671267305768,
+   "p": 0.6584837002797277
+  },
+  "length_km": {
+   "rho": -0.2,
+   "p": 0.41168101338159935
+  },
+  "street": {
+   "rho": -0.2182178902359924,
+   "p": 0.36945237153334265
+  }
+ },
+ "specialists": {
+  "driver": {
+   "combos": 397,
+   "abs_t_gt_2_observed": 88,
+   "abs_t_gt_2_null_mean": 75.945,
+   "null_95th_pct": 87.0,
+   "permutation_p": 0.045
+  },
+  "constructor": {
+   "combos": 362,
+   "abs_t_gt_2_observed": 56,
+   "abs_t_gt_2_null_mean": 50.325,
+   "null_95th_pct": 61.0,
+   "permutation_p": 0.2
+  }
+ },
+ "highest_slope": "Shanghai",
+ "lowest_slope": "Austin"
+}

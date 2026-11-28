@@ -1,0 +1,10 @@
+{
+ "walk_forward": {
+  "best_cv_model": "Ridge (M4 features)",
+  "selected_model": "M4 + driver & circuit"
+ },
+ "season_frozen": {
+  "best_cv_model": "M4 + driver & circuit",
+  "selected_model": "M4 + driver & circuit"
+ }
+}

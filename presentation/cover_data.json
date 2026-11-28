@@ -1,0 +1,162 @@
+{
+ "race": "Singapore Grand Prix",
+ "season": 2026,
+ "round": 17,
+ "circuit": "Marina Bay Street Circuit",
+ "rows": [
+  {
+   "surname": "Verstappen",
+   "team": "Red Bull Racing",
+   "grid": 1,
+   "finish": 1,
+   "status": ""
+  },
+  {
+   "surname": "Leclerc",
+   "team": "Ferrari",
+   "grid": 2,
+   "finish": 2,
+   "status": ""
+  },
+  {
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 4,
+   "finish": 3,
+   "status": ""
+  },
+  {
+   "surname": "Norris",
+   "team": "McLaren",
+   "grid": 5,
+   "finish": 4,
+   "status": ""
+  },
+  {
+   "surname": "Piastri",
+   "team": "McLaren",
+   "grid": 6,
+   "finish": 5,
+   "status": ""
+  },
+  {
+   "surname": "Hamilton",
+   "team": "Ferrari",
+   "grid": 3,
+   "finish": 6,
+   "status": ""
+  },
+  {
+   "surname": "Lawson",
+   "team": "Racing Bulls",
+   "grid": 8,
+   "finish": 7,
+   "status": ""
+  },
+  {
+   "surname": "Hulkenberg",
+   "team": "Audi",
+   "grid": 10,
+   "finish": 8,
+   "status": ""
+  },
+  {
+   "surname": "Russell",
+   "team": "Mercedes",
+   "grid": 19,
+   "finish": 9,
+   "status": "grid penalty"
+  },
+  {
+   "surname": "Hadjar",
+   "team": "Red Bull Racing",
+   "grid": 22,
+   "finish": 10,
+   "status": "pit lane"
+  },
+  {
+   "surname": "Gasly",
+   "team": "Alpine",
+   "grid": 7,
+   "finish": 11,
+   "status": ""
+  },
+  {
+   "surname": "Bearman",
+   "team": "Haas F1 Team",
+   "grid": 11,
+   "finish": 12,
+   "status": ""
+  },
+  {
+   "surname": "Ocon",
+   "team": "Haas F1 Team",
+   "grid": 12,
+   "finish": 13,
+   "status": ""
+  },
+  {
+   "surname": "Sainz",
+   "team": "Williams",
+   "grid": 13,
+   "finish": 14,
+   "status": ""
+  },
+  {
+   "surname": "Lindblad",
+   "team": "Racing Bulls",
+   "grid": 9,
+   "finish": 15,
+   "status": ""
+  },
+  {
+   "surname": "Alonso",
+   "team": "Aston Martin",
+   "grid": 20,
+   "finish": 16,
+   "status": "pit lane"
+  },
+  {
+   "surname": "Perez",
+   "team": "Cadillac",
+   "grid": 17,
+   "finish": 17,
+   "status": ""
+  },
+  {
+   "surname": "Albon",
+   "team": "Williams",
+   "grid": 16,
+   "finish": 18,
+   "status": "RET"
+  },
+  {
+   "surname": "Bottas",
+   "team": "Cadillac",
+   "grid": 18,
+   "finish": 19,
+   "status": ""
+  },
+  {
+   "surname": "Stroll",
+   "team": "Aston Martin",
+   "grid": 21,
+   "finish": 20,
+   "status": "NC"
+  },
+  {
+   "surname": "Colapinto",
+   "team": "Alpine",
+   "grid": 15,
+   "finish": 21,
+   "status": "NC"
+  },
+  {
+   "surname": "Bortoleto",
+   "team": "Audi",
+   "grid": 14,
+   "finish": 22,
+   "status": "NC"
+  }
+ ]
+}

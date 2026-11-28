@@ -1,0 +1,12 @@
+metric,value
+driver-race rows in F1DB (2014-2024),4628
+rows in Ergast (2014-2024),4626
+matched rows,4626
+only in F1DB,2
+only in Ergast,0
+grid slot differs (all),93
+  of which F1DB records a pit-lane start,45
+  of which numbered slot differs,48
+final order differs,6
+points differ,0
+constructor differs after name aliasing,0

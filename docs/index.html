@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Grid: The Hidden Variables of Formula 1 Performance</title>
+<meta name="description" content="A statistical learning study of what determines Formula 1 race results, built on 228 Grand Prix from 2014 to 2024.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E2231A'/%3E%3Cpath d='M6 22L16 8l10 14' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111214;--surf:#18191C;--surf2:#202226;--line:#2B2D32;--txt:#F3F3F1;--mute:#9A9DA3;--dim:#6D7077;--red:#E2231A;--w:1200px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.62 Barlow,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit}a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;margin:0}
+p{margin:0 0 1em;text-align:justify;hyphens:auto;-webkit-hyphens:auto;max-width:68ch;color:#D6D8DB}
+.bar{position:sticky;top:0;z-index:20;background:rgba(17,18,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.brand{font:800 20px "Barlow Condensed",Arial,sans-serif;letter-spacing:.02em;text-decoration:none}.brand i{color:var(--red);font-style:normal}
+nav{display:flex;gap:22px;font-size:15px}nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--txt)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0}
+section{padding:110px 0 40px}
+.rule{height:12px;margin-bottom:34px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10px);border-bottom:1px solid var(--line)}
+.rule b{display:block;height:12px;width:96px;background:repeating-linear-gradient(90deg,var(--red) 0 2px,transparent 2px 10px)}
+h2{font-size:clamp(44px,7vw,92px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:26px}
+h3{font-size:30px;line-height:1.05;margin:0 0 10px;text-transform:uppercase}
+.lead{font-size:21px;line-height:1.5;color:var(--txt)}
+.hero{padding:70px 0 30px}
+.hero h1{font-size:clamp(70px,15.5vw,210px);line-height:.84;letter-spacing:-.025em;text-transform:uppercase}
+.hero h1 span{color:var(--red)}
+.sub{font:600 clamp(20px,2.6vw,30px)/1.2 "Barlow Condensed",Arial,sans-serif;color:var(--mute);margin:18px 0 30px;text-transform:uppercase;letter-spacing:.04em}
+.q{font:700 clamp(26px,3.4vw,42px)/1.1 "Barlow Condensed",Arial,sans-serif;max-width:22em;margin:0 0 44px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:44px 0}
+.stat{padding:18px 18px 16px 0;border-right:1px solid var(--line);margin-right:18px}.stat:last-child{border:0}
+.stat .num{font-size:clamp(40px,5vw,64px);line-height:1}.stat span{display:block;color:var(--mute);font-size:15px}
+.panel{background:var(--surf);border:1px solid var(--line);padding:18px 18px 12px;margin:22px 0}
+.panel h4{margin:0 0 4px;font:700 22px "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.panel .cap{color:var(--mute);font-size:14.5px;margin:6px 0 0;max-width:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+select,button{background:var(--surf2);color:var(--txt);border:1px solid var(--line);padding:8px 12px;font:500 15px Barlow,Arial,sans-serif;border-radius:2px;cursor:pointer}
+button:hover,select:hover{border-color:var(--dim)}button.on{background:var(--red);border-color:var(--red)}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.cols.even{grid-template-columns:1fr 1fr}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:18px 0 6px;border-top:1px solid var(--line)}
+.read div{padding:12px 14px 12px 0}.read .num{font-size:44px;line-height:1}.read span{display:block;color:var(--mute);font-size:14.5px;line-height:1.3}
+.red{color:var(--red)}
+.chart{width:100%}.h360{height:360px}.h420{height:420px}.h520{height:520px}.h640{height:640px}
+#slope{width:100%;height:auto;display:block}
+#slope .ln{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:opacity .15s}
+#slope.go .ln{animation:draw 1.1s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+#slope text{fill:var(--mute);font:500 12.5px Barlow,Arial,sans-serif}#slope .axl{fill:var(--dim);font-size:13px}
+#slope .dim .ln{opacity:.12}
+.tip{min-height:48px;margin-top:8px;font-size:16px;color:var(--txt)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-top:6px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid #fff;vertical-align:middle;margin-right:7px}
+.legend i.g{border-color:#6E7178}.legend i.r{border-top:3px dashed var(--red)}
+.rows{border-top:1px solid var(--line);margin-top:10px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-size:60px;line-height:.95}.row p{margin:0;max-width:78ch}
+.row small{display:block;color:var(--mute);font:500 14px Barlow,Arial,sans-serif;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right}
+.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin:22px 0}
+.concepts div{padding:18px 22px 18px 0;border-bottom:1px solid var(--line)}.concepts b{display:block;font:700 22px "Barlow Condensed",Arial,sans-serif;text-transform:uppercase}
+.concepts span{color:var(--mute);font-size:15.5px;line-height:1.45;display:block;margin-top:4px}
+.folds{display:grid;grid-template-columns:70px repeat(13,1fr);gap:3px;font-size:12px;color:var(--mute);margin:12px 0 4px}
+.folds i{height:16px;background:var(--surf2);display:block}.folds i.tr{background:#4A4D53}.folds i.te{background:var(--red)}.folds i.ho{background:#fff}
+.folds span{font-size:12px;line-height:16px}
+.list li{margin:0 0 .5em;color:#D6D8DB;max-width:76ch;text-align:justify;hyphens:auto}.list{padding-left:20px}
+footer{padding:70px 0 90px;color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-top:90px}footer p{color:var(--mute)}
+@media(max-width:900px){nav{display:none}.cols,.cols.even,.concepts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.row{grid-template-columns:1fr;gap:6px}section{padding-top:80px}}
+@media(prefers-reduced-motion:reduce){#slope.go .ln{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="#top">BEYOND<i> THE </i>GRID</a>
+<nav aria-label="Sections"><a href="#grid">The grid</a><a href="#expected">Expected vs actual</a><a href="#teammates">Teammates</a><a href="#circuits">Circuits</a><a href="#chaos">Chaos</a><a href="#method">Method</a><a href="#takeaways">Takeaways</a></nav></div><div id="prog"></div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<h1>Beyond<br>the <span>grid</span></h1>
+<div class="sub">The hidden variables of Formula 1 performance</div>
+<p class="q" style="text-align:left">What actually determines Formula 1 race performance, and why do some drivers consistently outperform expectations?</p>
+<div class="panel" style="padding-top:22px">
+  <div class="ctl"><label for="raceSel" style="color:var(--mute)">Race</label><select id="raceSel" aria-label="Choose a race"></select>
+  <button id="btnTop">Most surprising race</button><button id="btnRand">Random race</button></div>
+  <svg id="slope" viewBox="0 0 860 560" role="img" aria-label="Slope chart connecting each driver's starting grid slot to their finishing position"></svg>
+  <div class="tip" id="tip">Hover a line to see one driver.</div>
+  <div class="legend"><span><i></i>Gained places</span><span><i class="g"></i>Lost places or held position</span><span><i class="r"></i>Retired</span></div>
+  <p class="cap" style="margin-top:12px">Every line connects a driver's starting slot (left) to the finishing order (right). The race shown starts as the most surprising one in the data, measured against a model that knows the grid and the cars (an out-of-sample prediction).</p>
+</div>
+<div class="stats">
+<div class="stat"><div class="num">2014 to 2024</div><span>row-verified seasons</span></div>
+<div class="stat"><div class="num">228</div><span>Grand Prix</span></div>
+<div class="stat"><div class="num">4,581</div><span>driver starts</span></div>
+<div class="stat"><div class="num">59 / 21</div><span>drivers / constructors</span></div>
+</div>
+</div></section>
+
+<section id="grid"><div class="wrap"><div class="rule"><b></b></div>
+<h2>The grid</h2>
+<div class="cols"><div>
+<p class="lead">One row per driver per Grand Prix: 4,581 starts across 228 races, 32 circuits, 59 drivers and 21 constructors, seasons 2014 to 2024.</p>
+<p>The data comes from F1DB, an open dataset (release v2026.21.0), and was audited against an independent source. For 2014 to 2024, all 4,626 driver-race rows were matched one by one with the original Ergast database: points and constructors agree for every row, and the only differences are 6 order swaps among retired cars and grid-slot shifts caused by pit-lane starts and penalties. Race counts per season match the official calendars, 2014 to 2025.</p>
+<p><b>Verification status.</b> Seasons 2014 to 2024 are row-verified. 2025 was checked against the official calendar and race winners only, so it is partly verified and appears only as the final test year of the model comparison. 2026 (21 races so far) is also partly verified (one race fully checked against formula1.com, winners for 11 of 21 races) and appears only as a clearly labelled supplementary test. Neither season enters the teammate, circuit, retirement or driver-residual analyses.</p>
+<p>F1DB has no safety car, weather or lap-by-lap timing, so those effects are not measured. Retirements are split into incidents (collisions, accidents, spins), mechanical failures and a small remainder, and cars that retire late but are still classified are counted as retirements (97 cases).</p>
+</div><div class="panel"><h4>Races per season</h4><div id="chSeasons" class="chart h360" role="img" aria-label="Bar chart of races per season"></div><p class="cap">Verified seasons only. The 2020 season was shortened.</p></div></div>
+</div></section>
+
+<section id="expected"><div class="wrap"><div class="rule"><b></b></div>
+<h2>Expected vs actual</h2>
+<p class="lead">Start position is the single best simple predictor of where a driver finishes, and still leaves most of the story untold.</p>
+<div class="cols"><div class="panel"><h4>Where each grid slot ends up</h4><div id="chHeat" class="chart h520" role="img" aria-label="Heatmap of starting grid position against finishing position"></div>
+<p class="cap">Share of starts from each grid slot (rows) ending in each finishing position (columns), square-root colour scale. White line: average finish. Dashed line: finish equals grid.</p></div>
+<div><div class="read"><div><div class="num">53%</div><span>of pole positions converted to a win</span></div><div><div class="num">0.63</div><span>places lost at the finish per grid slot back</span></div><div><div class="num">39%</div><span>of finishing-position variance explained by the grid</span></div></div>
+<p>A driver on pole finishes 3.3 on average. The spread of results is not uniform: the residual standard deviation is 4.8 places for starts 1 to 6, 4.3 for 7 to 14 and 3.6 from 15 down, peaking at P5 (Breusch-Pagan p below 0.001). Residuals are right-skewed because a retirement can cost many places.</p>
+<p>The question is what has to be added to the grid to predict better, and what turns out not to matter.</p></div></div>
+
+<h3 style="margin-top:46px">Model comparison</h3>
+<div class="cols"><div class="panel"><div id="chModels" class="chart h420" role="img" aria-label="Bar chart of cross-validated RMSE by model"></div>
+<p class="cap">Every model is scored on the same 3,351 driver starts (169 races, test seasons 2017 to 2024, each predicted from earlier seasons only). White dots: the 2025 final test (24 races), a frozen-specification evaluation on partly verified data.</p></div>
+<div><p><b>Baselines.</b> B0 predicts that everyone finishes where they start. B1 predicts the training-period average finish for everyone and is the no-information floor. Their RMSE is 5.00 and 5.74 places.</p>
+<p>Fitting a line to the grid (M1) lowers RMSE to 4.51 (-0.50, 95% interval -0.56 to -0.44 places against B0) but not the mean absolute error (+0.01, 95% interval -0.05 to +0.08), so it mostly removes large errors. Qualifying pace (M2) adds a small gain, 4.48 (-0.02, 95% interval -0.04 to -0.00).</p>
+<p>Adding the car (M3: franchise form over the last 8 races, reliability, teammate qualifying) is the step that matters: 4.26, which is -0.23, 95% interval -0.29 to -0.17 against M2 and -0.25, 95% interval -0.32 to -0.18 against M1, and MAE falls from 3.52 to 3.27. The strictest setting, where nothing from the predicted season is used, gives the same conclusion (-0.20, 95% interval -0.26 to -0.15).</p>
+<p>2025 is a frozen-specification evaluation, not a never-seen test set (its results were observed in earlier project iterations), and its rows are only partly verified. On that single season the direction is the same but the interval is wide: M3 against M1 is -0.09, 95% interval -0.24 to +0.05 in RMSE and -0.12, 95% interval -0.21 to -0.02 in MAE over 24 races. One season cannot confirm the gain by itself, so the eight-season cross-validation is the stronger evidence.</p>
+<p>Driver and circuit history (M4) changes RMSE by -0.002, 95% interval -0.004 to +0.000 against M3, which is practically nothing. The strict regime shows a small gain (-0.012, 95% interval -0.019 to -0.003) that does not appear on the 2025 test (+0.003, 95% interval -0.012 to +0.018). These are changes in RMSE, in places. Gradient boosting is worse than M3 in cross-validation (+0.07, 95% interval +0.04 to +0.11) and not reliably better on 2025 (-0.06, 95% interval -0.14 to +0.02). The pre-set selection rule (simplest model within one standard error of the best) picks M4 + driver & circuit, but the gaps among M3, M4 and ridge are negligible in size, so the extra inputs are not worth their complexity.</p></div></div>
+
+<h3 style="margin-top:46px">Who beats the expectation?</h3>
+<div class="cols"><div class="panel"><div id="chDrivers" class="chart h640" role="img" aria-label="Forest plot of average positions gained versus expectation by driver"></div>
+<p class="cap">Expected finish comes from M3 (grid, qualifying pace, franchise form), always out of sample, 2017 to 2024. M3 is used on purpose here: M4 contains driver history, which would absorb the effect being measured. Thick line: 95% interval from resampling each driver's seasons. Thin line: Bonferroni-adjusted for 21 drivers. Hollow diamonds: shrunken estimates from a mixed model. Drivers with at least 40 races and 4 seasons.</p></div>
+<div><p>Results within a season share a common offset, so the intervals resample whole seasons instead of single races. Before adjusting for the 21 comparisons, Lewis Hamilton (+1.3), Max Verstappen (+1.1), Lando Norris (+0.6), Pierre Gasly (+0.3) beat the expectation and Valtteri Bottas (-0.5) fell short.</p>
+<p>After the adjustment, Lewis Hamilton (+1.3 places per race, adjusted interval +0.9 to +1.7) stay clear of zero. Everyone else is not distinguishable from noise. A persistent driver effect explains only 0.7% of the per-race residual variance (standard deviation 0.35 places).</p>
+<p>A caution: the car-form feature is a lagged average, so a team that is improving fast can make its driver look like an overperformer. The teammate comparison below tackles that directly.</p>
+<div class="panel" style="margin-top:22px"><h4>Biggest single-race surprises</h4><div id="surp"></div></div></div></div>
+</div></section>
+
+<section id="teammates"><div class="wrap"><div class="rule"><b></b></div>
+<h2>Teammate showdown</h2>
+<p class="lead">Two drivers, nearly the same car. The gap between them is the closest thing to a clean read on the driver.</p>
+<div class="panel"><div class="ctl"><label for="selY" style="color:var(--mute)">Season</label><select id="selY"></select><label for="selT" style="color:var(--mute)">Team</label><select id="selT"></select></div>
+<div id="pairHead" class="read"></div>
+<div class="cols even"><div><div id="chPairQ" class="chart h360" role="img" aria-label="Per race qualifying gap between teammates"></div></div><div><div id="chPairR" class="chart h360" role="img" aria-label="Per race finishing position gap between teammates"></div></div></div>
+<p class="cap">Every pair with at least 8 shared races. Bars above zero favour the first driver. Qualifying gap in percent of lap time, capped at 7%, races with no qualifying time excluded. Race gap counts only races where both cars were classified.</p></div>
+
+<div class="cols"><div><h3>How much is the machine?</h3>
+<p>A mixed-effects model with crossed random effects splits each outcome into three parts: the team in that season, the driver, and race-to-race noise.</p>
+<p>For qualifying, the team-season accounts for 34% of the variance and the driver for 4%. For race finishing position it is 34% against 5%; the spread between team-seasons is about 2.7 times the spread between drivers. For positions gained relative to the grid almost nothing is stable: 2.4% team-season, 0.7% driver, 97% noise.</p>
+<p>Drivers matter, but between-team differences in a season are larger than between-driver differences. Driver effects are identified through teammates and team changes, so they are only as good as the comparisons available.</p></div>
+<div class="panel"><h4>Variance by source</h4><div id="chVar" class="chart h360" role="img" aria-label="Stacked bars showing variance shares for team-season, driver and noise"></div></div></div>
+
+<div class="cols" style="margin-top:30px"><div class="panel"><h4>Career qualifying edge over teammates</h4><div id="chCareer" class="chart h640" role="img" aria-label="Average qualifying edge over teammates by driver with intervals"></div>
+<p class="cap">Drivers with at least 40 shared qualifying sessions, 2014 to 2024. Red: interval excludes zero (not adjusted for multiple comparisons, and the interval treats sessions as independent).</p></div>
+<div><p>Alexander Albon has the largest average qualifying edge over teammates, 0.57% of a lap, and won 70% of those sessions.</p>
+<p>An edge over a weak teammate is worth less than the same edge over a strong one, so a long career against many different teammates is the most reliable evidence.</p></div></div>
+</div></section>
+
+<section id="circuits"><div class="wrap"><div class="rule"><b></b></div>
+<h2>Circuit DNA</h2>
+<p class="lead">Some tracks are said to reward qualifying and others to shuffle the field. How much of that survives a statistical check?</p>
+<div class="panel"><div class="ctl" id="circBtns"></div><div id="chCirc" class="chart h640" role="img" aria-label="Circuit comparison chart"></div>
+<p class="cap">19 circuits with at least 5 races in 2014 to 2024. Slope: finishing places lost per grid slot behind, with a 95% interval. Red bars are street circuits. The other metrics are descriptive and were not tested.</p></div>
+<div class="cols"><div><p>The slope ranges from 0.50 at Austin to 0.74 at Shanghai. The intervals overlap heavily, and a permutation test that shuffles circuit labels across whole races finds that the spread is no larger than chance would produce (p = 0.20).</p>
+<p>Number of turns, track length and street layout each have a rank correlation with the slope below 0.22 in absolute value (turns -0.11, length -0.20, street -0.22; none distinguishable from zero, smallest p 0.37, 19 circuits).</p></div>
+<div><p>Circuit specialists get a stricter test. Of the driver and circuit pairs with at least four races, 88 show a large effect (|t| above 2). Because results within one season share a common offset, the null shuffles circuits within each driver-season; it produces about 76 such pairs by chance (p = 0.04). So there is at most a small excess beyond season noise, which would hint at some persistent driver-circuit effects, but with as few as 4 races per pair no single specialist claim is reliable. For constructors it is 56 against 50 (p = 0.20), no clear evidence.</p></div></div>
+</div></section>
+
+<section id="chaos"><div class="wrap"><div class="rule"><b></b></div>
+<h2>The chaos factor</h2>
+<p class="lead">Retirements reshuffle the order. Safety cars and weather are not in the data, so retirements are the only disruption measured.</p>
+<div class="cols"><div class="panel"><h4>Mean position change by incident retirements</h4><div id="chBins" class="chart h360" role="img" aria-label="Bar chart of mean position change by number of incident retirements"></div></div>
+<div class="panel"><h4>All 228 races</h4><div id="chChaos" class="chart h360" role="img" aria-label="Scatter of incident retirements against mean position change"></div></div></div>
+<div class="cols" style="margin-top:20px"><div><p>Races with no incident retirements (80 of them) move the classified drivers by 2.67 places on average. Races with three or more (38) move them by 3.74. In a regression that also controls for mechanical retirements, street circuits and a year trend, each incident retirement adds 0.27 places of mean position change (interval 0.17 to 0.37) and each mechanical retirement 0.18 (0.09 to 0.26).</p>
+<p>Cars starting 11th or lower scored 9.5 points per race when nothing happened and 17.9 when three or more drivers crashed out. With year fixed effects (which absorb changes in field size and points rules), each extra incident retirement is associated with 2.0 more points for the back half of the grid (interval 0.9 to 3.0).</p>
+<p>The race-level surprise (how far results land from the model) is correlated with the number of retirements, Spearman rho 0.59. The winner started on pole in 53% of races and outside the top three in 13%.</p>
+<p>These are associations. Without safety car, weather or lap-by-lap data, this analysis cannot separate retirements from the conditions that cause them.</p></div>
+<div class="panel"><h4>Most surprising races</h4><div id="topRaces"></div><p class="cap">Surprise = root mean square distance between actual and expected finish in that race (M3, out of sample).</p></div></div>
+</div></section>
+
+<section id="method"><div class="wrap"><div class="rule"><b></b></div>
+<h2>Methodology</h2>
+<p class="lead">The aim was a result that holds up, not the largest possible model.</p>
+<div class="concepts">
+<div><b>Regression and baselines</b><span>Two baselines (finish = grid, training mean), then nested linear models M1 to M4.</span></div>
+<div><b>Temporal cross-validation</b><span>Expanding window by season, 2017 to 2024, plus a 2025 final test. No random splits.</span></div>
+<div><b>Regularisation</b><span>Ridge with its penalty chosen by race-grouped cross-validation inside each training window.</span></div>
+<div><b>Bias and variance</b><span>Gradient boosting versus linear models on identical features and observations.</span></div>
+<div><b>Residual diagnostics</b><span>Residual plots, Q-Q, Breusch-Pagan, robust standard errors.</span></div>
+<div><b>Mixed-effects models</b><span>Crossed random effects for team-season and driver; shrinkage estimates.</span></div>
+<div><b>Interaction effects</b><span>Grid position by circuit overtaking level: coefficient 0.15, p = 0.81, no evidence of an interaction.</span></div>
+<div><b>Resampling</b><span>Race-cluster bootstrap for model differences, season-cluster bootstrap for drivers, permutation tests for circuits.</span></div>
+<div><b>Multiplicity</b><span>Bonferroni adjustment for driver rankings; within-season permutation null for specialists.</span></div>
+</div>
+<div class="panel"><h4>Validation design</h4>
+<div class="folds" id="folds"></div>
+<p class="cap">Grey: training seasons. Red: the season being predicted. White: 2025 final test (frozen specification, partly verified). Outlined: 2026, provisional and reported separately. Rows from one race weekend are correlated, so shuffling rows would leak information across train and test.</p></div>
+<div class="cols"><div><h3>Leakage control</h3>
+<ul class="list"><li>Two information regimes. Walk-forward: results of every strictly earlier race. Season-frozen: results of previous seasons only, so nothing from the predicted season enters. Both are tested in code by scrambling later results and checking that features do not move.</li><li>Qualifying and the grid are known before the start. Nothing from the race itself is used as an input.</li><li>Constructor form follows the franchise across renames (for example Toro Rosso, AlphaTauri, RB, Racing Bulls).</li><li>Hyperparameters were fixed or chosen inside each training window. Disclosure: 2025 and 2026 results were seen in earlier project iterations, so the 2025 test is a <b>frozen-specification evaluation, not a never-seen test set</b>.</li></ul>
+<h3>Cleaning</h3><ul class="list"><li>47 non-starters and disqualified drivers removed; finishing order re-ranked among starters, retirements ordered by laps completed.</li><li>Pit-lane starters placed behind the numbered grid slots.</li><li>Qualifying gaps capped at 7% of the pole lap; a missing gap is set to the cap in prediction features and excluded from teammate comparisons.</li></ul></div>
+<div><h3>Limitations</h3>
+<ul class="list"><li>No safety car, weather, tyre or lap-time data, so those causes cannot be measured.</li><li>Teammates are not identical: upgrades, team orders and strategy differ.</li><li>Driver effects are confounded with car development that the lagged form feature does not capture.</li><li>Circuit conclusions rest on 7 to 13 races each.</li><li>The classification of retirements into incident and mechanical follows F1DB reasons and has a small unclassified remainder.</li><li>2025 and 2026 are not row-verified. 2025 is used only as the final test year and 2026 only as a supplementary test; both are excluded from every descriptive analysis (teammates, circuits, retirements, driver residuals).</li></ul></div></div>
+</div></section>
+
+<section id="takeaways"><div class="wrap"><div class="rule"><b></b></div>
+<h2>Takeaways</h2>
+<div class="rows">
+<div class="row"><div class="num">39%</div><p>The grid explains 39% of the variance in finishing position, and pole converts to a win 53% of the time. Qualifying matters a great deal and still leaves most of the result open.<small>Linear fit, all 4,581 starts</small></p></div>
+<div class="row"><div class="num">0.25</div><p>The car is the variable that improves predictions: recent constructor form lowers RMSE by 0.25 places against the grid-only model across eight test seasons (interval 0.18 to 0.32). On the single 2025 test season (frozen-specification, partly verified) the gain is -0.09, 95% interval -0.24 to +0.05, too noisy to confirm alone. Driver and circuit history add practically nothing and gradient boosting is worse.<small>RMSE 4.51 to 4.26, 2017 to 2024</small></p></div>
+<div class="row"><div class="num">34%</div><p>Team-season explains 34% of finishing-position variance against 5% for the driver, and 34% against 4% in qualifying.<small>Mixed-effects variance components</small></p></div>
+<div class="row"><div class="num">1</div><p>Few drivers clearly beat expectation. Lewis Hamilton (+1.3 places per race, adjusted interval +0.9 to +1.7) remain clear of zero. Other apparent over- and underperformers do not survive the multiple-comparison adjustment, and a persistent driver effect explains 0.7% of the leftover variance.<small>Out-of-sample residuals, season bootstrap</small></p></div>
+<div class="row"><div class="num">p 0.20</div><p>Circuit personalities are weaker than their reputation: the spread of grid-to-finish slopes is within chance and unrelated to turns, length or street layout. Some driver-circuit effect may exist, but it cannot be pinned on individual drivers.<small>Permutation tests, 19 circuits</small></p></div>
+<div class="row"><div class="num">+0.27</div><p>Each incident retirement is associated with about 0.27 places of extra reshuffling, and with 2.0 more points for cars from the back half. This is an association measured through retirements only.<small>Regression, robust standard errors, 228 races</small></p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Data: F1DB (CC BY 4.0), release v2026.21.0. Code, notebooks and full results are in the project repository. Built for STAT 5600.</p>
+<p>Reproduce: <code>pip install -r requirements.txt</code> then <code>python src/run_all.py</code>.</p>
+</div></footer>
+
+<script src="https://cdn.plot.ly/plotly-cartesian-2.35.2.min.js" charset="utf-8"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+const D=window.BTG, $=id=>document.getElementById(id);
+const RED='#E2231A', GREY='#6E7178', LINE='#2B2D32';
+const cfg={displayModeBar:false,responsive:true};
+const ax=(o={})=>Object.assign({gridcolor:LINE,zerolinecolor:'#4A4D53',linecolor:LINE,tickfont:{size:12.5},automargin:true},o);
+const lay=(o={})=>Object.assign({paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Barlow, Arial, sans-serif',color:'#C9CBCF',size:13},margin:{l:50,r:16,t:8,b:44},
+ xaxis:ax(),yaxis:ax(),hoverlabel:{bgcolor:'#0E0F10',bordercolor:RED,font:{family:'Barlow, Arial, sans-serif',color:'#fff'}},showlegend:false},o);
+const fmt=(x,n=1)=>(x>0?'+':'')+x.toFixed(n);
+
+/* progress bar */
+const prog=$('prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+
+/* ---------- hero slope chart ---------- */
+const raceById={};D.races.forEach(r=>raceById[r.id]=r);
+const sel=$('raceSel');let lastYear=null,og;
+D.races.forEach(r=>{if(r.year!==lastYear){og=document.createElement('optgroup');og.label=r.year;sel.appendChild(og);lastYear=r.year}const o=document.createElement('option');o.value=r.id;o.textContent=r.label;og.appendChild(o)});
+function drawSlope(id,animate){
+ const rows=D.rows[id],n=rows.length,W=860,H=560,xl=190,xr=670,top=40,bot=H-18,step=(bot-top)/(n-1),y=p=>top+(p-1)*step;
+ const meta=raceById[id];let g='';
+ g+=`<text class="axl" x="${xl-64}" y="18" text-anchor="end">Grid</text><text class="axl" x="${xr+64}" y="18">Finish</text>`;
+ const order=rows.slice().sort((a,b)=>((b[3]<b[2])-(a[3]<a[2])));
+ let lines='',labs='';
+ order.forEach((r,i)=>{const [code,ti,gp,fp,dnf]=r;const col=dnf?RED:(fp<gp?'#FFFFFF':GREY);const w=dnf?1.6:(fp<gp?2.6:1.6);
+  const dash=dnf?'style="stroke-dasharray:5 4"':'';
+  lines+=`<g class="d" data-i="${rows.indexOf(r)}"><path class="ln" pathLength="1" d="M${xl} ${y(gp)} C ${xl+170} ${y(gp)}, ${xr-170} ${y(fp)}, ${xr} ${y(fp)}" stroke="${col}" stroke-width="${w}" ${dnf?'stroke-dasharray="0.04 0.03"':''} style="animation-delay:${(i*0.035).toFixed(2)}s"/><path d="M${xl} ${y(gp)} L${xr} ${y(fp)}" stroke="transparent" stroke-width="12" fill="none"/></g>`;
+  labs+=`<text x="${xl-12}" y="${y(gp)+4}" text-anchor="end">${gp}  ${code}</text><text x="${xr+12}" y="${y(fp)+4}">${fp}  ${code}</text>`});
+ const s=$('slope');s.innerHTML=g+lines+labs;s.classList.remove('go');if(animate){void s.getBoundingClientRect();s.classList.add('go')}
+ s.querySelectorAll('.d').forEach(el=>{el.addEventListener('mouseenter',()=>{const r=rows[+el.dataset.i];s.classList.add('dim');el.querySelector('.ln').style.opacity=1;
+   $('tip').innerHTML=`<b>${r[0]}</b>, ${D.constructors[r[1]]}: started P${r[2]}, finished P${r[3]}${r[4]?' (retired)':''}, ${fmt(r[2]-r[3],0)} places.`;
+   if(r[5]!==null){$('tip').innerHTML=`<b>${r[0]}</b>, ${D.constructors[r[1]]}: started P${r[2]}, finished P${r[3]}${r[4]?' (retired)':''}. Beat the model's expected finish by ${fmt(r[5],1)} places.`}});
+  el.addEventListener('mouseleave',()=>{s.classList.remove('dim');el.querySelector('.ln').style.opacity='';$('tip').textContent='Hover a line to see one driver.'})});
+ $('tip').innerHTML=`<b>${meta.label}</b>: winner ${meta.winner}, started P${meta.wg}. ${meta.inc} incident and ${meta.mech} mechanical retirements.`;
+}
+const topLabel=D.topRaces[0].race,topRace=D.races.find(r=>r.label===topLabel);
+sel.value=topRace.id;drawSlope(topRace.id,true);
+sel.addEventListener('change',()=>drawSlope(+sel.value,true));
+$('btnTop').onclick=()=>{sel.value=topRace.id;drawSlope(topRace.id,true)};
+$('btnRand').onclick=()=>{const r=D.races[Math.floor(Math.random()*D.races.length)];sel.value=r.id;drawSlope(r.id,true)};
+
+/* ---------- seasons ---------- */
+const yc={};D.races.forEach(r=>yc[r.year]=(yc[r.year]||0)+1);const ys=Object.keys(yc);
+Plotly.newPlot('chSeasons',[{type:'bar',x:ys,y:ys.map(y=>yc[y]),marker:{color:'#4A4D53'},text:ys.map(y=>yc[y]),textposition:'outside',textfont:{color:'#C9CBCF'},hovertemplate:'%{x}: %{y} races<extra></extra>'}],lay({yaxis:ax({range:[0,28],title:'Races'}),xaxis:ax({type:'category'})}),cfg);
+
+/* ---------- heatmap ---------- */
+const hz=D.heat.map(r=>r.map(v=>Math.sqrt(v))),ticks=[...Array(20)].map((_,i)=>i+1);
+Plotly.newPlot('chHeat',[{type:'heatmap',z:hz,x:ticks,y:ticks,customdata:D.heat,colorscale:[[0,'#131416'],[.35,'#4A1512'],[.7,'#E2231A'],[1,'#FFFFFF']],showscale:false,hovertemplate:'Start P%{y}, finish P%{x}: %{customdata:.1%}<extra></extra>',xgap:1,ygap:1},
+ {type:'scatter',mode:'lines',x:D.meanByGrid.map(d=>d.mean),y:D.meanByGrid.map(d=>d.grid_pos),line:{color:'#fff',width:2.4},hovertemplate:'Start P%{y}: average finish %{x:.1f}<extra></extra>'},
+ {type:'scatter',mode:'lines',x:[1,20],y:[1,20],line:{color:'#8A8D93',width:1,dash:'dash'},hoverinfo:'skip'}],
+ lay({xaxis:ax({title:'Finishing position (20 = 20th or lower)',range:[.5,20.5],dtick:2,showgrid:false}),yaxis:ax({title:'Starting grid position',autorange:'reversed',range:[20.5,.5],dtick:2,showgrid:false}),margin:{l:60,r:10,t:8,b:50}}),cfg);
+
+/* ---------- models ---------- */
+const order=['B0 finish = grid','M1 grid only','M2 + qualifying pace','M3 + machinery','M4 + driver & circuit','Ridge (M4 features)','GBM (M4 features)'];
+const cv=m=>D.models.find(r=>r.model===m&&r.scope==='CV 2017-2024'),ho=m=>D.models.find(r=>r.model===m&&r.scope==='Final test 2025');
+const lbl=order.slice().reverse();
+Plotly.newPlot('chModels',[{type:'bar',orientation:'h',y:lbl,x:lbl.map(m=>cv(m).RMSE),marker:{color:lbl.map(m=>m==='M3 + machinery'?RED:'#4A4D53')},text:lbl.map(m=>cv(m).RMSE.toFixed(2)),textposition:'outside',textfont:{color:'#fff'},customdata:lbl.map(m=>[cv(m).MAE,cv(m).Spearman_per_race]),hovertemplate:'%{y}<br>CV RMSE %{x:.3f}, MAE %{customdata[0]:.3f}<extra></extra>'},
+ {type:'scatter',mode:'markers',y:lbl,x:lbl.map(m=>ho(m).RMSE),marker:{color:'#fff',size:9,line:{color:'#111',width:1}},hovertemplate:'%{y}<br>2025 final test RMSE %{x:.3f}<extra></extra>'}],
+ lay({xaxis:ax({range:[3.6,5.4],title:'RMSE in finishing positions'}),yaxis:ax({automargin:true}),margin:{l:190,r:30,t:8,b:46}}),cfg);
+
+/* ---------- drivers forest ---------- */
+const dr=D.drivers.slice().sort((a,b)=>a.mean_beat-b.mean_beat),eb=(d,lo,hi)=>({type:'data',symmetric:false,array:dr.map(d=>d[hi]-d.mean_beat),arrayminus:dr.map(d=>d.mean_beat-d[lo])});
+Plotly.newPlot('chDrivers',[{type:'scatter',mode:'markers',y:dr.map(d=>d.driver),x:dr.map(d=>d.mean_beat),error_x:Object.assign(eb(dr,'adj_lo','adj_hi'),{color:'#4A4D53',thickness:1,width:0}),marker:{size:1,color:'rgba(0,0,0,0)'},hoverinfo:'skip'},
+ {type:'scatter',mode:'markers',y:dr.map(d=>d.driver),x:dr.map(d=>d.mean_beat),error_x:Object.assign(eb(dr,'lo','hi'),{color:'#8A8D93',thickness:2.6,width:0}),
+ marker:{size:9,color:dr.map(d=>d.sig_adjusted?RED:'#F3F3F1')},customdata:dr.map(d=>[d.races,d.lo,d.hi,d.constructors,d.seasons,d.adj_lo,d.adj_hi]),hovertemplate:'<b>%{y}</b><br>%{x:+.2f} places per race<br>95% CI %{customdata[1]:+.2f} to %{customdata[2]:+.2f}; adjusted %{customdata[5]:+.2f} to %{customdata[6]:+.2f}<br>%{customdata[0]} races, %{customdata[4]} seasons<br>%{customdata[3]}<extra></extra>'},
+ {type:'scatter',mode:'markers',y:dr.map(d=>d.driver),x:dr.map(d=>d.shrunk),marker:{symbol:'diamond-open',size:9,color:'#C9CBCF',line:{width:1.5}},hovertemplate:'Shrunken estimate %{x:+.2f}<extra></extra>'}],
+ lay({xaxis:ax({title:'Places gained vs expectation, per race',zeroline:true}),yaxis:ax({tickfont:{size:12},dtick:1}),margin:{l:130,r:16,t:8,b:48}}),cfg);
+$('surp').innerHTML='<table><tbody>'+D.topSurprises.map(s=>`<tr><td>${s.driver}<br><span style="color:var(--mute);font-size:14px">${s.race_label}</span></td><td class="n">P${s.grid_pos} to P${s.finish_pos}</td><td class="n red">${fmt(s.beat,1)}</td></tr>`).join('')+'</tbody></table><p class="cap">Last column: places better than the model expected.</p>';
+
+/* ---------- teammates ---------- */
+const years=[...new Set(D.pairs.map(p=>p.year))],selY=$('selY'),selT=$('selT');
+years.forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;selY.appendChild(o)});
+const def=D.pairs.find(p=>p.year===2021&&p.team==='Red Bull')||D.pairs[0];selY.value=def.year;
+function fillTeams(){selT.innerHTML='';D.pairs.map((p,i)=>[p,i]).filter(([p])=>p.year===+selY.value).forEach(([p,i])=>{const o=document.createElement('option');o.value=i;o.textContent=`${p.team}: ${p.A.split(' ').pop()} vs ${p.B.split(' ').pop()}`;selT.appendChild(o)})}
+function drawPair(){const p=D.pairs[+selT.value];const gps=p.rows.map(r=>r[0]);
+ $('pairHead').innerHTML=`<div><div class="num">${p.qA}-${p.qn-p.qA}</div><span>qualifying, ${p.A.split(' ').pop()} first</span></div><div><div class="num">${fmt(p.qgap,2)}%</div><span>average qualifying gap</span></div><div><div class="num">${p.rA}-${p.rn-p.rA}</div><span>race, both classified</span></div><div><div class="num">${p.fgap===null?'n/a':fmt(p.fgap,1)}</div><span>average finishing gap, places</span></div><div><div class="num">${p.ptsA}-${p.ptsB}</div><span>points</span></div>`;
+ const col=v=>v===null?'#444':(v>0?'#FFFFFF':RED);
+ Plotly.react('chPairQ',[{type:'bar',x:gps,y:p.rows.map(r=>r[1]),marker:{color:p.rows.map(r=>col(r[1]))},hovertemplate:'%{x}<br>%{y:+.2f}% of lap<extra></extra>'}],lay({xaxis:ax({tickangle:-60,tickfont:{size:11}}),yaxis:ax({title:`Qualifying gap (%), ${p.A.split(' ').pop()} faster above 0`}),margin:{l:60,r:10,t:8,b:90}}),cfg);
+ Plotly.react('chPairR',[{type:'bar',x:gps,y:p.rows.map(r=>r[2]),marker:{color:p.rows.map(r=>col(r[2]))},hovertemplate:'%{x}<br>%{y:+d} places<extra></extra>'}],lay({xaxis:ax({tickangle:-60,tickfont:{size:11}}),yaxis:ax({title:`Finish gap (places), ${p.A.split(' ').pop()} ahead above 0`}),margin:{l:60,r:10,t:8,b:90}}),cfg)}
+fillTeams();selT.value=D.pairs.indexOf(def);drawPair();
+selY.onchange=()=>{fillTeams();drawPair()};selT.onchange=drawPair;
+
+/* variance components */
+const vl=['Qualifying gap to pole','Race finish (share of field)','Positions gained vs grid'],vk=[['share_team_season','Machinery (team-season)',RED],['share_driver','Driver','#FFFFFF'],['share_resid','Race-to-race noise','#3A3C41']];
+Plotly.newPlot('chVar',vk.map(([k,n,c])=>({type:'bar',orientation:'h',name:n,y:vl,x:D.variance.map(v=>v[k]*100),marker:{color:c},text:D.variance.map(v=>v[k]>0.04?(v[k]*100).toFixed(0)+'%':''),textposition:'inside',insidetextfont:{color:c==='#FFFFFF'?'#111':'#fff',size:14},hovertemplate:n+': %{x:.1f}%<extra></extra>'})),
+ lay({barmode:'stack',showlegend:true,legend:{orientation:'h',y:-.22,font:{size:13}},xaxis:ax({range:[0,100],title:'Share of variance (%)'}),yaxis:ax({autorange:'reversed'}),margin:{l:150,r:10,t:8,b:80}}),cfg);
+
+/* career */
+const cr=D.career.slice().sort((a,b)=>a.mean_quali_edge_pct-b.mean_quali_edge_pct);
+Plotly.newPlot('chCareer',[{type:'scatter',mode:'markers',y:cr.map(d=>d.driver),x:cr.map(d=>d.mean_quali_edge_pct),error_x:{type:'data',symmetric:false,array:cr.map(d=>d.q_hi-d.mean_quali_edge_pct),arrayminus:cr.map(d=>d.mean_quali_edge_pct-d.q_lo),color:'#5A5D63',thickness:2,width:0},
+ marker:{size:9,color:cr.map(d=>(d.q_lo>0||d.q_hi<0)?RED:'#F3F3F1')},customdata:cr.map(d=>[d.shared_quali,d.quali_h2h_win,d.mates]),hovertemplate:'<b>%{y}</b><br>%{x:+.2f}% of a lap<br>won %{customdata[1]:.0%} of %{customdata[0]} sessions vs %{customdata[2]} teammates<extra></extra>'}],
+ lay({xaxis:ax({title:'Qualifying edge over teammates (% of lap)'}),yaxis:ax({tickfont:{size:12},dtick:1}),margin:{l:130,r:16,t:8,b:48}}),cfg);
+
+/* ---------- circuits ---------- */
+const metrics=[['slope','Grid-to-finish slope'],['mean_abs_move','Mean position change'],['pole_win_rate','Pole win rate'],['retire_rate','Retirement rate']];let cm='slope';
+const cb=$('circBtns');metrics.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k===cm?'on':'';b.onclick=()=>{cm=k;[...cb.children].forEach(x=>x.className='');b.className='on';drawCirc()};cb.appendChild(b)});
+function drawCirc(){const c=D.circuits.slice().sort((a,b)=>a[cm]-b[cm]);const isp=cm.includes('rate');
+ const t={type:'bar',orientation:'h',y:c.map(d=>d.circuit),x:c.map(d=>d[cm]),marker:{color:c.map(d=>d.type==='STREET'?RED:'#8A8D93')},customdata:c.map(d=>[d.races,d.turns,d.length_km,d.type]),hovertemplate:'<b>%{y}</b> (%{customdata[0]} races, %{customdata[3]})<br>%{x:'+(isp?'.0%':'.2f')+'}<extra></extra>'};
+ if(cm==='slope'){t.error_x={type:'data',symmetric:false,array:c.map(d=>d.slope_hi-d.slope),arrayminus:c.map(d=>d.slope-d.slope_lo),color:'#fff',thickness:1.4,width:3}}
+ Plotly.react('chCirc',[t],lay({xaxis:ax({title:metrics.find(m=>m[0]===cm)[1],tickformat:isp?'.0%':undefined,rangemode:'tozero'}),yaxis:ax({tickfont:{size:12},dtick:1}),margin:{l:100,r:16,t:8,b:50}}),cfg)}
+drawCirc();
+
+/* ---------- chaos ---------- */
+const bn=D.bins;
+Plotly.newPlot('chBins',[{type:'bar',x:bn.map(b=>b.incident_bin),y:bn.map(b=>b.mean_abs_move),marker:{color:bn.map((b,i)=>i===3?RED:'#4A4D53')},text:bn.map(b=>b.mean_abs_move.toFixed(2)),textposition:'outside',textfont:{color:'#fff'},customdata:bn.map(b=>b.races),hovertemplate:'%{x} incident retirements: %{y:.2f} places<br>%{customdata} races<extra></extra>'}],lay({xaxis:ax({title:'Incident retirements in the race',type:'category'}),yaxis:ax({title:'Mean |grid - finish|, finishers',range:[0,4.3]})}),cfg);
+const rr=D.races.map((r,i)=>({...r,jx:r.inc+((i*37%100)/100-.5)*.36}));
+const mm=rr.reduce((a,r)=>{a.sx+=r.inc;a.sy+=r.move;return a},{sx:0,sy:0}),mx=mm.sx/rr.length,my=mm.sy/rr.length;let sxy=0,sxx=0;rr.forEach(r=>{sxy+=(r.inc-mx)*(r.move-my);sxx+=(r.inc-mx)**2});const sl=sxy/sxx,ic=my-sl*mx,xm=Math.max(...rr.map(r=>r.inc));
+Plotly.newPlot('chChaos',[{type:'scatter',mode:'markers',x:rr.map(r=>r.jx),y:rr.map(r=>r.move),text:rr.map(r=>r.label),marker:{size:7,color:'#8A8D93',opacity:.75},customdata:rr.map(r=>[r.inc,r.mech,r.winner,r.wg]),hovertemplate:'<b>%{text}</b><br>%{customdata[0]} incident, %{customdata[1]} mechanical retirements<br>Winner %{customdata[2]} from P%{customdata[3]}<br>Mean position change %{y:.2f}<extra></extra>'},
+ {type:'scatter',mode:'lines',x:[0,xm],y:[ic,ic+sl*xm],line:{color:RED,width:2.5},hoverinfo:'skip'}],lay({xaxis:ax({title:'Incident retirements (jittered)',dtick:1}),yaxis:ax({title:'Mean |grid - finish|, finishers'})}),cfg);
+$('topRaces').innerHTML='<table><tbody>'+D.topRaces.map(r=>`<tr><td>${r.race}</td><td>${r.winner} from P${r.winner_grid}</td><td class="n">${r.n_incident}+${r.n_mech}</td><td class="n red">${r.surprise_rmse.toFixed(1)}</td></tr>`).join('')+'</tbody></table><p class="cap">Columns: race, winner, incident + mechanical retirements, surprise.</p>';
+
+/* ---------- folds ---------- */
+const fy=[...Array(13)].map((_,i)=>2014+i);let fh='';
+[2017,2019,2021,2023,2024].forEach(t=>{fh+=`<span>${t}</span>`+fy.map(y=>`<i class="${y<t?'tr':y===t?'te':''}"></i>`).join('')});
+fh+=`<span>2025</span>`+fy.map(y=>`<i class="${y<2025?'tr':y===2025?'ho':''}"></i>`).join('');
+fh+=`<span>2026</span>`+fy.map(y=>`<i class="${y<2026?'tr':''}" style="${y===2026?'outline:1px solid #fff;outline-offset:-1px':''}"></i>`).join('');
+$('folds').innerHTML='<span></span>'+fy.map(y=>`<span>${String(y).slice(2)}</span>`).join('')+fh;
+})();
+</script>
+</body>
+</html>

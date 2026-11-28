@@ -1,0 +1,998 @@
+{
+ "n_rows": 4581,
+ "n_races": 228,
+ "n_drivers": 59,
+ "n_constructors": 21,
+ "n_circuits": 32,
+ "first_year": 2014,
+ "last_year": 2024,
+ "n_removed_rows": 47,
+ "n_missing_quali": 0,
+ "n_retired_classified": 97,
+ "n_retired": 762,
+ "dataset_tag": "v2026.21.0",
+ "xcheck": {
+  "driver-race rows in F1DB (2014-2024)": 4628,
+  "rows in Ergast (2014-2024)": 4626,
+  "matched rows": 4626,
+  "only in F1DB": 2,
+  "only in Ergast": 0,
+  "grid slot differs (all)": 93,
+  "  of which F1DB records a pit-lane start": 45,
+  "  of which numbered slot differs": 48,
+  "final order differs": 6,
+  "points differ": 0,
+  "constructor differs after name aliasing": 0
+ },
+ "models": {
+  "walk_forward": {
+   "CV 2017-2024": {
+    "B0": {
+     "RMSE": 5.005,
+     "MAE": 3.512,
+     "Spearman_per_race": 0.617,
+     "R2_vs_train_mean": 0.238,
+     "Top10_precision": 0.762
+    },
+    "B1": {
+     "RMSE": 5.735,
+     "MAE": 4.965,
+     "Spearman_per_race": null,
+     "R2_vs_train_mean": 0.0,
+     "Top10_precision": null
+    },
+    "GBM": {
+     "RMSE": 4.33,
+     "MAE": 3.323,
+     "Spearman_per_race": 0.649,
+     "R2_vs_train_mean": 0.43,
+     "Top10_precision": 0.778
+    },
+    "M1": {
+     "RMSE": 4.506,
+     "MAE": 3.524,
+     "Spearman_per_race": 0.617,
+     "R2_vs_train_mean": 0.383,
+     "Top10_precision": 0.762
+    },
+    "M2": {
+     "RMSE": 4.482,
+     "MAE": 3.489,
+     "Spearman_per_race": 0.62,
+     "R2_vs_train_mean": 0.389,
+     "Top10_precision": 0.764
+    },
+    "M3": {
+     "RMSE": 4.256,
+     "MAE": 3.268,
+     "Spearman_per_race": 0.657,
+     "R2_vs_train_mean": 0.449,
+     "Top10_precision": 0.783
+    },
+    "M4": {
+     "RMSE": 4.254,
+     "MAE": 3.267,
+     "Spearman_per_race": 0.657,
+     "R2_vs_train_mean": 0.45,
+     "Top10_precision": 0.782
+    },
+    "Ridge": {
+     "RMSE": 4.253,
+     "MAE": 3.268,
+     "Spearman_per_race": 0.658,
+     "R2_vs_train_mean": 0.45,
+     "Top10_precision": 0.782
+    }
+   },
+   "Final test 2025": {
+    "B0": {
+     "RMSE": 4.571,
+     "MAE": 3.196,
+     "Spearman_per_race": 0.669,
+     "R2_vs_train_mean": 0.351,
+     "Top10_precision": 0.787
+    },
+    "B1": {
+     "RMSE": 5.676,
+     "MAE": 4.914,
+     "Spearman_per_race": null,
+     "R2_vs_train_mean": 0.0,
+     "Top10_precision": null
+    },
+    "GBM": {
+     "RMSE": 4.04,
+     "MAE": 3.108,
+     "Spearman_per_race": 0.674,
+     "R2_vs_train_mean": 0.493,
+     "Top10_precision": 0.758
+    },
+    "M1": {
+     "RMSE": 4.193,
+     "MAE": 3.31,
+     "Spearman_per_race": 0.669,
+     "R2_vs_train_mean": 0.454,
+     "Top10_precision": 0.787
+    },
+    "M2": {
+     "RMSE": 4.139,
+     "MAE": 3.248,
+     "Spearman_per_race": 0.674,
+     "R2_vs_train_mean": 0.468,
+     "Top10_precision": 0.787
+    },
+    "M3": {
+     "RMSE": 4.103,
+     "MAE": 3.194,
+     "Spearman_per_race": 0.659,
+     "R2_vs_train_mean": 0.478,
+     "Top10_precision": 0.767
+    },
+    "M4": {
+     "RMSE": 4.106,
+     "MAE": 3.193,
+     "Spearman_per_race": 0.657,
+     "R2_vs_train_mean": 0.477,
+     "Top10_precision": 0.758
+    },
+    "Ridge": {
+     "RMSE": 4.106,
+     "MAE": 3.196,
+     "Spearman_per_race": 0.656,
+     "R2_vs_train_mean": 0.477,
+     "Top10_precision": 0.754
+    }
+   },
+   "Supplementary 2026 (provisional)": {
+    "B0": {
+     "RMSE": 5.167,
+     "MAE": 3.43,
+     "Spearman_per_race": 0.655,
+     "R2_vs_train_mean": 0.327,
+     "Top10_precision": 0.762
+    },
+    "B1": {
+     "RMSE": 6.3,
+     "MAE": 5.439,
+     "Spearman_per_race": null,
+     "R2_vs_train_mean": 0.0,
+     "Top10_precision": null
+    },
+    "GBM": {
+     "RMSE": 4.452,
+     "MAE": 3.254,
+     "Spearman_per_race": 0.714,
+     "R2_vs_train_mean": 0.501,
+     "Top10_precision": 0.79
+    },
+    "M1": {
+     "RMSE": 4.717,
+     "MAE": 3.6,
+     "Spearman_per_race": 0.655,
+     "R2_vs_train_mean": 0.439,
+     "Top10_precision": 0.762
+    },
+    "M2": {
+     "RMSE": 4.607,
+     "MAE": 3.495,
+     "Spearman_per_race": 0.682,
+     "R2_vs_train_mean": 0.465,
+     "Top10_precision": 0.757
+    },
+    "M3": {
+     "RMSE": 4.452,
+     "MAE": 3.281,
+     "Spearman_per_race": 0.709,
+     "R2_vs_train_mean": 0.501,
+     "Top10_precision": 0.771
+    },
+    "M4": {
+     "RMSE": 4.447,
+     "MAE": 3.276,
+     "Spearman_per_race": 0.706,
+     "R2_vs_train_mean": 0.502,
+     "Top10_precision": 0.771
+    },
+    "Ridge": {
+     "RMSE": 4.447,
+     "MAE": 3.279,
+     "Spearman_per_race": 0.708,
+     "R2_vs_train_mean": 0.502,
+     "Top10_precision": 0.771
+    }
+   }
+  },
+  "season_frozen": {
+   "CV 2017-2024": {
+    "B0": {
+     "RMSE": 5.005,
+     "MAE": 3.512,
+     "Spearman_per_race": 0.617,
+     "R2_vs_train_mean": 0.238,
+     "Top10_precision": 0.762
+    },
+    "B1": {
+     "RMSE": 5.735,
+     "MAE": 4.965,
+     "Spearman_per_race": null,
+     "R2_vs_train_mean": 0.0,
+     "Top10_precision": null
+    },
+    "GBM": {
+     "RMSE": 4.354,
+     "MAE": 3.339,
+     "Spearman_per_race": 0.65,
+     "R2_vs_train_mean": 0.424,
+     "Top10_precision": 0.772
+    },
+    "M1": {
+     "RMSE": 4.506,
+     "MAE": 3.524,
+     "Spearman_per_race": 0.617,
+     "R2_vs_train_mean": 0.383,
+     "Top10_precision": 0.762
+    },
+    "M2": {
+     "RMSE": 4.482,
+     "MAE": 3.489,
+     "Spearman_per_race": 0.62,
+     "R2_vs_train_mean": 0.389,
+     "Top10_precision": 0.764
+    },
+    "M3": {
+     "RMSE": 4.301,
+     "MAE": 3.298,
+     "Spearman_per_race": 0.648,
+     "R2_vs_train_mean": 0.438,
+     "Top10_precision": 0.78
+    },
+    "M4": {
+     "RMSE": 4.289,
+     "MAE": 3.295,
+     "Spearman_per_race": 0.648,
+     "R2_vs_train_mean": 0.441,
+     "Top10_precision": 0.776
+    },
+    "Ridge": {
+     "RMSE": 4.29,
+     "MAE": 3.294,
+     "Spearman_per_race": 0.649,
+     "R2_vs_train_mean": 0.441,
+     "Top10_precision": 0.776
+    }
+   },
+   "Final test 2025": {
+    "B0": {
+     "RMSE": 4.571,
+     "MAE": 3.196,
+     "Spearman_per_race": 0.669,
+     "R2_vs_train_mean": 0.351,
+     "Top10_precision": 0.787
+    },
+    "B1": {
+     "RMSE": 5.676,
+     "MAE": 4.914,
+     "Spearman_per_race": null,
+     "R2_vs_train_mean": 0.0,
+     "Top10_precision": null
+    },
+    "GBM": {
+     "RMSE": 4.025,
+     "MAE": 3.172,
+     "Spearman_per_race": 0.675,
+     "R2_vs_train_mean": 0.497,
+     "Top10_precision": 0.783
+    },
+    "M1": {
+     "RMSE": 4.193,
+     "MAE": 3.31,
+     "Spearman_per_race": 0.669,
+     "R2_vs_train_mean": 0.454,
+     "Top10_precision": 0.787
+    },
+    "M2": {
+     "RMSE": 4.139,
+     "MAE": 3.248,
+     "Spearman_per_race": 0.674,
+     "R2_vs_train_mean": 0.468,
+     "Top10_precision": 0.787
+    },
+    "M3": {
+     "RMSE": 4.058,
+     "MAE": 3.186,
+     "Spearman_per_race": 0.677,
+     "R2_vs_train_mean": 0.489,
+     "Top10_precision": 0.779
+    },
+    "M4": {
+     "RMSE": 4.07,
+     "MAE": 3.204,
+     "Spearman_per_race": 0.674,
+     "R2_vs_train_mean": 0.486,
+     "Top10_precision": 0.779
+    },
+    "Ridge": {
+     "RMSE": 4.07,
+     "MAE": 3.204,
+     "Spearman_per_race": 0.673,
+     "R2_vs_train_mean": 0.486,
+     "Top10_precision": 0.779
+    }
+   },
+   "Supplementary 2026 (provisional)": {
+    "B0": {
+     "RMSE": 5.167,
+     "MAE": 3.43,
+     "Spearman_per_race": 0.655,
+     "R2_vs_train_mean": 0.327,
+     "Top10_precision": 0.762
+    },
+    "B1": {
+     "RMSE": 6.3,
+     "MAE": 5.439,
+     "Spearman_per_race": null,
+     "R2_vs_train_mean": 0.0,
+     "Top10_precision": null
+    },
+    "GBM": {
+     "RMSE": 4.608,
+     "MAE": 3.514,
+     "Spearman_per_race": 0.681,
+     "R2_vs_train_mean": 0.465,
+     "Top10_precision": 0.771
+    },
+    "M1": {
+     "RMSE": 4.717,
+     "MAE": 3.6,
+     "Spearman_per_race": 0.655,
+     "R2_vs_train_mean": 0.439,
+     "Top10_precision": 0.762
+    },
+    "M2": {
+     "RMSE": 4.607,
+     "MAE": 3.495,
+     "Spearman_per_race": 0.682,
+     "R2_vs_train_mean": 0.465,
+     "Top10_precision": 0.757
+    },
+    "M3": {
+     "RMSE": 4.598,
+     "MAE": 3.5,
+     "Spearman_per_race": 0.688,
+     "R2_vs_train_mean": 0.467,
+     "Top10_precision": 0.776
+    },
+    "M4": {
+     "RMSE": 4.637,
+     "MAE": 3.541,
+     "Spearman_per_race": 0.685,
+     "R2_vs_train_mean": 0.458,
+     "Top10_precision": 0.771
+    },
+    "Ridge": {
+     "RMSE": 4.637,
+     "MAE": 3.541,
+     "Spearman_per_race": 0.685,
+     "R2_vs_train_mean": 0.458,
+     "Top10_precision": 0.771
+    }
+   }
+  }
+ },
+ "diffs": {
+  "walk_forward": {
+   "CV 2017-2024": {
+    "M1|B0": {
+     "dRMSE": -0.499,
+     "dRMSE_lo": -0.56,
+     "dRMSE_hi": -0.436,
+     "dMAE": 0.012,
+     "dMAE_lo": -0.054,
+     "dMAE_hi": 0.077
+    },
+    "M2|M1": {
+     "dRMSE": -0.024,
+     "dRMSE_lo": -0.045,
+     "dRMSE_hi": -0.003,
+     "dMAE": -0.035,
+     "dMAE_lo": -0.055,
+     "dMAE_hi": -0.014
+    },
+    "M3|M2": {
+     "dRMSE": -0.226,
+     "dRMSE_lo": -0.286,
+     "dRMSE_hi": -0.168,
+     "dMAE": -0.221,
+     "dMAE_lo": -0.273,
+     "dMAE_hi": -0.17
+    },
+    "M3|M1": {
+     "dRMSE": -0.25,
+     "dRMSE_lo": -0.317,
+     "dRMSE_hi": -0.185,
+     "dMAE": -0.256,
+     "dMAE_lo": -0.31,
+     "dMAE_hi": -0.201
+    },
+    "M4|M3": {
+     "dRMSE": -0.002,
+     "dRMSE_lo": -0.004,
+     "dRMSE_hi": 0.0,
+     "dMAE": -0.002,
+     "dMAE_lo": -0.005,
+     "dMAE_hi": 0.002
+    },
+    "Ridge|M3": {
+     "dRMSE": -0.003,
+     "dRMSE_lo": -0.006,
+     "dRMSE_hi": 0.001,
+     "dMAE": 0.0,
+     "dMAE_lo": -0.004,
+     "dMAE_hi": 0.005
+    },
+    "GBM|M3": {
+     "dRMSE": 0.074,
+     "dRMSE_lo": 0.037,
+     "dRMSE_hi": 0.111,
+     "dMAE": 0.055,
+     "dMAE_lo": 0.021,
+     "dMAE_hi": 0.09
+    }
+   },
+   "Final test 2025": {
+    "M1|B0": {
+     "dRMSE": -0.378,
+     "dRMSE_lo": -0.53,
+     "dRMSE_hi": -0.22,
+     "dMAE": 0.114,
+     "dMAE_lo": -0.024,
+     "dMAE_hi": 0.269
+    },
+    "M2|M1": {
+     "dRMSE": -0.054,
+     "dRMSE_lo": -0.099,
+     "dRMSE_hi": -0.019,
+     "dMAE": -0.062,
+     "dMAE_lo": -0.098,
+     "dMAE_hi": -0.022
+    },
+    "M3|M2": {
+     "dRMSE": -0.036,
+     "dRMSE_lo": -0.184,
+     "dRMSE_hi": 0.107,
+     "dMAE": -0.054,
+     "dMAE_lo": -0.143,
+     "dMAE_hi": 0.038
+    },
+    "M3|M1": {
+     "dRMSE": -0.09,
+     "dRMSE_lo": -0.238,
+     "dRMSE_hi": 0.053,
+     "dMAE": -0.115,
+     "dMAE_lo": -0.212,
+     "dMAE_hi": -0.017
+    },
+    "M4|M3": {
+     "dRMSE": 0.003,
+     "dRMSE_lo": -0.012,
+     "dRMSE_hi": 0.018,
+     "dMAE": -0.002,
+     "dMAE_lo": -0.018,
+     "dMAE_hi": 0.015
+    },
+    "Ridge|M3": {
+     "dRMSE": 0.003,
+     "dRMSE_lo": -0.013,
+     "dRMSE_hi": 0.02,
+     "dMAE": 0.001,
+     "dMAE_lo": -0.017,
+     "dMAE_hi": 0.02
+    },
+    "GBM|M3": {
+     "dRMSE": -0.063,
+     "dRMSE_lo": -0.145,
+     "dRMSE_hi": 0.02,
+     "dMAE": -0.087,
+     "dMAE_lo": -0.161,
+     "dMAE_hi": -0.006
+    }
+   },
+   "Supplementary 2026 (provisional)": {
+    "M1|B0": {
+     "dRMSE": -0.45,
+     "dRMSE_lo": -0.6,
+     "dRMSE_hi": -0.277,
+     "dMAE": 0.17,
+     "dMAE_lo": -0.002,
+     "dMAE_hi": 0.342
+    },
+    "M2|M1": {
+     "dRMSE": -0.11,
+     "dRMSE_lo": -0.217,
+     "dRMSE_hi": -0.009,
+     "dMAE": -0.105,
+     "dMAE_lo": -0.188,
+     "dMAE_hi": -0.029
+    },
+    "M3|M2": {
+     "dRMSE": -0.155,
+     "dRMSE_lo": -0.312,
+     "dRMSE_hi": -0.008,
+     "dMAE": -0.215,
+     "dMAE_lo": -0.356,
+     "dMAE_hi": -0.078
+    },
+    "M3|M1": {
+     "dRMSE": -0.265,
+     "dRMSE_lo": -0.502,
+     "dRMSE_hi": -0.066,
+     "dMAE": -0.32,
+     "dMAE_lo": -0.51,
+     "dMAE_hi": -0.144
+    },
+    "M4|M3": {
+     "dRMSE": -0.005,
+     "dRMSE_lo": -0.017,
+     "dRMSE_hi": 0.008,
+     "dMAE": -0.005,
+     "dMAE_lo": -0.016,
+     "dMAE_hi": 0.008
+    },
+    "Ridge|M3": {
+     "dRMSE": -0.005,
+     "dRMSE_lo": -0.02,
+     "dRMSE_hi": 0.011,
+     "dMAE": -0.002,
+     "dMAE_lo": -0.017,
+     "dMAE_hi": 0.016
+    },
+    "GBM|M3": {
+     "dRMSE": -0.0,
+     "dRMSE_lo": -0.073,
+     "dRMSE_hi": 0.069,
+     "dMAE": -0.026,
+     "dMAE_lo": -0.1,
+     "dMAE_hi": 0.047
+    }
+   }
+  },
+  "season_frozen": {
+   "CV 2017-2024": {
+    "M1|B0": {
+     "dRMSE": -0.499,
+     "dRMSE_lo": -0.56,
+     "dRMSE_hi": -0.436,
+     "dMAE": 0.012,
+     "dMAE_lo": -0.054,
+     "dMAE_hi": 0.077
+    },
+    "M2|M1": {
+     "dRMSE": -0.024,
+     "dRMSE_lo": -0.045,
+     "dRMSE_hi": -0.003,
+     "dMAE": -0.035,
+     "dMAE_lo": -0.055,
+     "dMAE_hi": -0.014
+    },
+    "M3|M2": {
+     "dRMSE": -0.181,
+     "dRMSE_lo": -0.225,
+     "dRMSE_hi": -0.135,
+     "dMAE": -0.192,
+     "dMAE_lo": -0.227,
+     "dMAE_hi": -0.154
+    },
+    "M3|M1": {
+     "dRMSE": -0.205,
+     "dRMSE_lo": -0.256,
+     "dRMSE_hi": -0.15,
+     "dMAE": -0.226,
+     "dMAE_lo": -0.268,
+     "dMAE_hi": -0.183
+    },
+    "M4|M3": {
+     "dRMSE": -0.012,
+     "dRMSE_lo": -0.019,
+     "dRMSE_hi": -0.003,
+     "dMAE": -0.003,
+     "dMAE_lo": -0.012,
+     "dMAE_hi": 0.006
+    },
+    "Ridge|M3": {
+     "dRMSE": -0.011,
+     "dRMSE_lo": -0.019,
+     "dRMSE_hi": -0.003,
+     "dMAE": -0.004,
+     "dMAE_lo": -0.012,
+     "dMAE_hi": 0.005
+    },
+    "GBM|M3": {
+     "dRMSE": 0.053,
+     "dRMSE_lo": 0.009,
+     "dRMSE_hi": 0.094,
+     "dMAE": 0.041,
+     "dMAE_lo": 0.001,
+     "dMAE_hi": 0.08
+    }
+   },
+   "Final test 2025": {
+    "M1|B0": {
+     "dRMSE": -0.378,
+     "dRMSE_lo": -0.53,
+     "dRMSE_hi": -0.22,
+     "dMAE": 0.114,
+     "dMAE_lo": -0.024,
+     "dMAE_hi": 0.269
+    },
+    "M2|M1": {
+     "dRMSE": -0.054,
+     "dRMSE_lo": -0.099,
+     "dRMSE_hi": -0.019,
+     "dMAE": -0.062,
+     "dMAE_lo": -0.098,
+     "dMAE_hi": -0.022
+    },
+    "M3|M2": {
+     "dRMSE": -0.081,
+     "dRMSE_lo": -0.2,
+     "dRMSE_hi": 0.036,
+     "dMAE": -0.062,
+     "dMAE_lo": -0.144,
+     "dMAE_hi": 0.026
+    },
+    "M3|M1": {
+     "dRMSE": -0.135,
+     "dRMSE_lo": -0.246,
+     "dRMSE_hi": -0.025,
+     "dMAE": -0.123,
+     "dMAE_lo": -0.207,
+     "dMAE_hi": -0.033
+    },
+    "M4|M3": {
+     "dRMSE": 0.012,
+     "dRMSE_lo": -0.004,
+     "dRMSE_hi": 0.029,
+     "dMAE": 0.018,
+     "dMAE_lo": 0.004,
+     "dMAE_hi": 0.032
+    },
+    "Ridge|M3": {
+     "dRMSE": 0.012,
+     "dRMSE_lo": -0.004,
+     "dRMSE_hi": 0.028,
+     "dMAE": 0.017,
+     "dMAE_lo": 0.003,
+     "dMAE_hi": 0.032
+    },
+    "GBM|M3": {
+     "dRMSE": -0.032,
+     "dRMSE_lo": -0.111,
+     "dRMSE_hi": 0.04,
+     "dMAE": -0.014,
+     "dMAE_lo": -0.096,
+     "dMAE_hi": 0.059
+    }
+   },
+   "Supplementary 2026 (provisional)": {
+    "M1|B0": {
+     "dRMSE": -0.45,
+     "dRMSE_lo": -0.6,
+     "dRMSE_hi": -0.277,
+     "dMAE": 0.17,
+     "dMAE_lo": -0.002,
+     "dMAE_hi": 0.342
+    },
+    "M2|M1": {
+     "dRMSE": -0.11,
+     "dRMSE_lo": -0.217,
+     "dRMSE_hi": -0.009,
+     "dMAE": -0.105,
+     "dMAE_lo": -0.188,
+     "dMAE_hi": -0.029
+    },
+    "M3|M2": {
+     "dRMSE": -0.009,
+     "dRMSE_lo": -0.14,
+     "dRMSE_hi": 0.115,
+     "dMAE": 0.005,
+     "dMAE_lo": -0.1,
+     "dMAE_hi": 0.102
+    },
+    "M3|M1": {
+     "dRMSE": -0.119,
+     "dRMSE_lo": -0.313,
+     "dRMSE_hi": 0.048,
+     "dMAE": -0.1,
+     "dMAE_lo": -0.24,
+     "dMAE_hi": 0.017
+    },
+    "M4|M3": {
+     "dRMSE": 0.039,
+     "dRMSE_lo": 0.02,
+     "dRMSE_hi": 0.059,
+     "dMAE": 0.041,
+     "dMAE_lo": 0.021,
+     "dMAE_hi": 0.058
+    },
+    "Ridge|M3": {
+     "dRMSE": 0.039,
+     "dRMSE_lo": 0.02,
+     "dRMSE_hi": 0.059,
+     "dMAE": 0.041,
+     "dMAE_lo": 0.022,
+     "dMAE_hi": 0.058
+    },
+    "GBM|M3": {
+     "dRMSE": 0.01,
+     "dRMSE_lo": -0.077,
+     "dRMSE_hi": 0.095,
+     "dMAE": 0.014,
+     "dMAE_lo": -0.087,
+     "dMAE_hi": 0.109
+    }
+   }
+  }
+ },
+ "selection": {
+  "walk_forward": {
+   "best_cv_model": "Ridge (M4 features)",
+   "selected_model": "M4 + driver & circuit"
+  },
+  "season_frozen": {
+   "best_cv_model": "M4 + driver & circuit",
+   "selected_model": "M4 + driver & circuit"
+  }
+ },
+ "drivers_over_unadj": [
+  [
+   "Lewis Hamilton",
+   1.326,
+   1.022,
+   1.593,
+   0.872,
+   1.689,
+   167,
+   8
+  ],
+  [
+   "Max Verstappen",
+   1.111,
+   0.025,
+   2.013,
+   -0.706,
+   2.444,
+   169,
+   8
+  ],
+  [
+   "Lando Norris",
+   0.632,
+   0.145,
+   0.977,
+   -0.111,
+   1.089,
+   128,
+   6
+  ],
+  [
+   "Pierre Gasly",
+   0.268,
+   0.057,
+   0.493,
+   -0.041,
+   0.612,
+   153,
+   8
+  ]
+ ],
+ "drivers_under_unadj": [
+  [
+   "Valtteri Bottas",
+   -0.483,
+   -0.914,
+   -0.052,
+   -1.188,
+   0.126,
+   169,
+   8
+  ]
+ ],
+ "drivers_adj": [
+  "Lewis Hamilton"
+ ],
+ "n_ranked": 21,
+ "vc": {
+  "Qualifying gap to pole (%)": [
+   0.342,
+   0.041,
+   0.617,
+   0.966,
+   0.333
+  ],
+  "Race finish (share of field)": [
+   0.342,
+   0.047,
+   0.612,
+   0.162,
+   0.06
+  ],
+  "Positions gained vs grid (share of field)": [
+   0.024,
+   0.007,
+   0.969,
+   0.038,
+   0.022
+  ]
+ },
+ "quali_edge_top": [
+  [
+   "Alexander Albon",
+   0.574,
+   0.696,
+   79,
+   0.257,
+   0.94
+  ],
+  [
+   "Max Verstappen",
+   0.53,
+   0.764,
+   191,
+   0.315,
+   0.766
+  ],
+  [
+   "George Russell",
+   0.512,
+   0.732,
+   123,
+   0.25,
+   0.773
+  ],
+  [
+   "Fernando Alonso",
+   0.38,
+   0.706,
+   177,
+   0.184,
+   0.569
+  ]
+ ],
+ "cmin_label": "Austin",
+ "cmax_label": "Shanghai",
+ "slope_min": 0.496,
+ "slope_max": 0.741,
+ "bins": {
+  "0": [
+   80,
+   2.666,
+   1.85,
+   9.5
+  ],
+  "1": [
+   57,
+   2.969,
+   2.333,
+   10.544
+  ],
+  "2": [
+   53,
+   2.98,
+   2.358,
+   11.491
+  ],
+  "3+": [
+   38,
+   3.74,
+   2.474,
+   17.921
+  ]
+ },
+ "A": {
+  "n_rows": 4581,
+  "n_races": 228,
+  "r_spearman_grid_finish": 0.6296385568177577,
+  "r2_grid_only": 0.39303160965436246,
+  "r2_m3_insample": 0.45831288915334933,
+  "grid_slope_m1": 0.6269223314369673,
+  "bp_p": 3.473290266960815e-24,
+  "resid_sd_peak_grid": 5,
+  "resid_sd_front_1_6": 4.8432530559029265,
+  "resid_sd_mid_7_14": 4.325924582332995,
+  "resid_sd_back_15_plus": 3.5923578879527103,
+  "resid_skew": 1.0726117516805362,
+  "resid_kurt": 1.3729128237416672,
+  "driver_icc_beat": 0.00691165297415956,
+  "driver_sd_beat": 0.3537086299325401,
+  "resid_sd_beat": 4.2398318859684565,
+  "interaction_grid_x_circuit_move": {
+   "coef": 0.1460684405123709,
+   "p": 0.8109084523804201,
+   "ci": [
+    -1.0505201431634597,
+    1.3426570241882014
+   ]
+  },
+  "pole_win_rate": 0.5263157894736842,
+  "mean_finish_from_pole": 3.3201754385964914,
+  "n_drivers_ranked": 21,
+  "n_sig_unadjusted": 5,
+  "n_sig_adjusted": 1,
+  "oos_seasons": "2017-2024"
+ },
+ "C": {
+  "circuits_analysed": 19,
+  "races_in_circuit_table": 190,
+  "slope_spread_sd": 0.06958319637256809,
+  "slope_permutation_p": 0.204,
+  "circuit_feature_corr_with_slope": {
+   "turns": {
+    "rho": -0.1084671267305768,
+    "p": 0.6584837002797277
+   },
+   "length_km": {
+    "rho": -0.2,
+    "p": 0.41168101338159935
+   },
+   "street": {
+    "rho": -0.2182178902359924,
+    "p": 0.36945237153334265
+   }
+  },
+  "specialists": {
+   "driver": {
+    "combos": 397,
+    "abs_t_gt_2_observed": 88,
+    "abs_t_gt_2_null_mean": 75.945,
+    "null_95th_pct": 87.0,
+    "permutation_p": 0.045
+   },
+   "constructor": {
+    "combos": 362,
+    "abs_t_gt_2_observed": 56,
+    "abs_t_gt_2_null_mean": 50.325,
+    "null_95th_pct": 61.0,
+    "permutation_p": 0.2
+   }
+  },
+  "highest_slope": "Shanghai",
+  "lowest_slope": "Austin"
+ },
+ "D": {
+  "points_per_incident": 1.9622913883335966,
+  "points_per_incident_ci": [
+   0.8844172989389429,
+   3.0401654777282503
+  ],
+  "points_per_incident_p": 0.000359505569426843,
+  "races": 228,
+  "mean_other_retirements": 0.10964912280701754,
+  "mean_incident_retireds": 1.3859649122807018,
+  "mean_mech_retireds": 1.8464912280701755,
+  "move_per_incident": 0.26908744446645066,
+  "move_per_incident_ci": [
+   0.1703054159239008,
+   0.3678694730090005
+  ],
+  "move_per_incident_p": 9.343743023339126e-08,
+  "move_per_mech": 0.1753046273106733,
+  "move_per_mech_ci": [
+   0.09311656194496358,
+   0.25749269267638303
+  ],
+  "move_per_mech_p": 2.9081358385583598e-05,
+  "street_effect_move": -0.22941868181473177,
+  "street_p": 0.13413178969804987,
+  "year_trend_move": 0.023680846513140015,
+  "year_trend_p": 0.18627948528601956,
+  "r2_move": 0.19239397129662195,
+  "surprise_vs_dnf_rho": 0.586176888232805,
+  "surprise_vs_dnf_p": 5.630082448215142e-17,
+  "winner_from_outside_top3_share": 0.13157894736842105,
+  "winner_from_pole_share": 0.5263157894736842
+ },
+ "top_race": [
+  "2019 Germany",
+  "Max Verstappen",
+  2
+ ]
+}

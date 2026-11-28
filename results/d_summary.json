@@ -1,0 +1,33 @@
+{
+ "points_per_incident": 1.9622913883335966,
+ "points_per_incident_ci": [
+  0.8844172989389429,
+  3.0401654777282503
+ ],
+ "points_per_incident_p": 0.000359505569426843,
+ "races": 228,
+ "mean_other_retirements": 0.10964912280701754,
+ "mean_incident_retireds": 1.3859649122807018,
+ "mean_mech_retireds": 1.8464912280701755,
+ "move_per_incident": 0.26908744446645066,
+ "move_per_incident_ci": [
+  0.1703054159239008,
+  0.3678694730090005
+ ],
+ "move_per_incident_p": 9.343743023339126e-08,
+ "move_per_mech": 0.1753046273106733,
+ "move_per_mech_ci": [
+  0.09311656194496358,
+  0.25749269267638303
+ ],
+ "move_per_mech_p": 2.9081358385583598e-05,
+ "street_effect_move": -0.22941868181473177,
+ "street_p": 0.13413178969804987,
+ "year_trend_move": 0.023680846513140015,
+ "year_trend_p": 0.18627948528601956,
+ "r2_move": 0.19239397129662195,
+ "surprise_vs_dnf_rho": 0.586176888232805,
+ "surprise_vs_dnf_p": 5.630082448215142e-17,
+ "winner_from_outside_top3_share": 0.13157894736842105,
+ "winner_from_pole_share": 0.5263157894736842
+}

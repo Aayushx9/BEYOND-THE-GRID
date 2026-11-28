@@ -1,0 +1,21 @@
+check,violations,note
+calendar 2014: F1DB races == official 19,0,F1DB has 19
+calendar 2015: F1DB races == official 19,0,F1DB has 19
+calendar 2016: F1DB races == official 21,0,F1DB has 21
+calendar 2017: F1DB races == official 20,0,F1DB has 20
+calendar 2018: F1DB races == official 21,0,F1DB has 21
+calendar 2019: F1DB races == official 21,0,F1DB has 21
+calendar 2020: F1DB races == official 17,0,F1DB has 17
+calendar 2021: F1DB races == official 22,0,F1DB has 22
+calendar 2022: F1DB races == official 22,0,F1DB has 22
+calendar 2023: F1DB races == official 22,0,F1DB has 22
+calendar 2024: F1DB races == official 24,0,F1DB has 24
+calendar 2025: F1DB races == official 24,0,F1DB has 24
+each race has exactly one winner (positionNumber 1),0,
+at most two cars per constructor per race (excluding shared cars),0,
+driver appears once per race,0,
+numbered grid slots unique within a race,1,2015 R4 Stevens slot 20.0; 2015 R4 Button slot 20.0
+positionDisplayOrder is 1..n without gaps per race,0,gaps expected only if a row is missing
+points awarded only to classified drivers,0,
+a driver races for at most 3 constructors in a season,0,
+retired but classified (retirement flag differs from DNF flag),0,"112 rows: classified at 90% distance, must count as retirements"
