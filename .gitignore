@@ -1,0 +1,29 @@
+# data that is downloaded, not committed
+data/raw/
+data/verify/
+# environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.cache/
+# node
+node_modules/
+package-lock.json
+# editor, OS and office temp files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*
+.~lock.*
+*.tmp
+*.log
+*.swp
+# secrets
+.env
+*.key
+*.pem
