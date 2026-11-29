@@ -105,7 +105,7 @@ soffice --headless --convert-to pdf BEYOND_THE_GRID.pptx
 The site is static and lives in `docs/` (charts load Plotly and fonts from CDNs, data from `docs/data.js`). To preview locally: `python -m http.server -d docs 8000`.
 1. Create a repository named `BEYOND-THE-GRID` on GitHub and push this folder to `main`.
 2. Settings, Pages, Source: **GitHub Actions** (workflow `.github/workflows/pages.yml` publishes `docs/`), or **Deploy from a branch**, `main`, folder `/docs`.
-3. Open `https://<your-github-username>.github.io/BEYOND-THE-GRID/` and replace the placeholder link at the top of this README.
+3. Open `https://aayushx9.github.io/BEYOND-THE-GRID/` and replace the placeholder link at the top of this README.
 
 ## License and credits
 Code is MIT licensed (the bundled `apply_theme.js` is Apache 2.0). Data: F1DB (CC BY 4.0); verification against the Ergast database via RaceOptiData samples. This is an independent student project and is not affiliated with Formula 1, the FIA or any team; names are used for identification only.
