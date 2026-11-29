@@ -6,7 +6,7 @@ A STAT 5600 statistical learning project on 228 Grand Prix (2014 to 2024). It se
 **Live website:** https://aayushx9.github.io/BEYOND-THE-GRID/
 
 ## Website preview
-> **Screenshot placeholder.** No screenshot has been captured yet. After deploying, take a screenshot of the live site, save it as `docs/images/website-preview.png`, and then replace this note with a Markdown image that points to that file.
+[![Beyond the Grid website](docs/images/website-preview.png)](https://aayushx9.github.io/BEYOND-THE-GRID/)
 
 ## Overview
 Formula 1 commentary tends to credit drivers for results. This project asks how much of a finishing position is actually explained by where a driver starts, by the team they drive for in that season, by the circuit, and by what goes wrong during the race, and how much is left over as noise.
