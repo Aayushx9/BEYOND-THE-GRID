@@ -6,7 +6,7 @@ A STAT 5600 statistical learning project on 228 Grand Prix (2014 to 2024). It se
 **Live website:** https://aayushx9.github.io/BEYOND-THE-GRID/
 
 ## Website preview
-[![Beyond the Grid website](docs/images/website-preview.png)](https://aayushx9.github.io/BEYOND-THE-GRID/)
+> **Screenshot placeholder.** No screenshot has been captured yet. After deploying, take a screenshot of the live site, save it as `docs/images/website-preview.png`, and then replace this note with a Markdown image that points to that file.
 
 ## Overview
 Formula 1 commentary tends to credit drivers for results. This project asks how much of a finishing position is actually explained by where a driver starts, by the team they drive for in that season, by the circuit, and by what goes wrong during the race, and how much is left over as noise.
@@ -34,7 +34,7 @@ All numbers are generated from `results/`.
 ## Explore the project
 * **Interactive website:** https://aayushx9.github.io/BEYOND-THE-GRID/
 * **Presentation:** [`presentation/BEYOND_THE_GRID.pptx`](presentation/BEYOND_THE_GRID.pptx), PDF [`presentation/BEYOND_THE_GRID.pdf`](presentation/BEYOND_THE_GRID.pdf), speaker script [`presentation/script.md`](presentation/script.md)
-* **Notebook:** [`notebooks/beyond_the_grid.ipynb`](notebooks/beyond_the_grid.ipynb)
+* **Notebook:** [`notebooks/beyond_the_grid.ipynb`](notebooks/beyond_the_grid.ipynb) (executed, ends with a 494-word conclusion), and a standalone readable export, [`notebooks/beyond_the_grid_report.html`](notebooks/beyond_the_grid_report.html). A PDF export was not produced (see Reproduction).
 * **Data audit** (what was wrong, what was fixed, what remains unverified): [`DATA_AUDIT.md`](DATA_AUDIT.md), with the task log in [`notes/PROGRESS.md`](notes/PROGRESS.md)
 
 ## Methodology and modeling
@@ -63,6 +63,16 @@ All numbers are generated from `results/`.
 
 Details, evidence and the full list of corrected errors are in [`DATA_AUDIT.md`](DATA_AUDIT.md).
 
+## Data access and licensing
+| Data | In this repository? | Source and licence | How to obtain |
+|---|---|---|---|
+| F1DB raw CSV tables, release `v2026.21.0` | **No** (git-ignored, about 20 MB unpacked) | [F1DB](https://github.com/f1db/f1db), Creative Commons Attribution 4.0 (CC BY 4.0) | `python src/download_data.py`, or download `https://github.com/f1db/f1db/releases/download/v2026.21.0/f1db-csv.zip` and unzip the CSVs into `data/raw/` |
+| `data/processed/results.csv` | **Yes** | A cleaned, restructured table derived from F1DB. Redistributed as an adaptation under CC BY 4.0 with attribution to F1DB; it is not an official F1DB product. | rebuilt by `python src/build_dataset.py` |
+| Derived outputs in `results/` and `figures/` | **Yes** | Computed by this project from the table above | rebuilt by `python src/run_all.py` |
+| Ergast verification samples (2014 to 2024) | **No**, deliberately | Original Ergast database as republished by [RaceOptiData](https://github.com/raceoptidata/Ergast_like-dumps), whose licence file states CC BY-SA 4.0 "following Ergast's original license model". Other Ergast-derived repositories state a non-commercial licence (CC BY-NC-SA 3.0), so the terms are not clear enough to redistribute here. | `python src/verify_data.py` downloads `results`, `races`, `drivers`, `constructors`, `status` and `qualifying` from `https://raw.githubusercontent.com/raceoptidata/Ergast_like-dumps/main/samples/<name>.csv` into `data/verify/` as `ergast_<name>.csv`. This data is used only for the verification checks. |
+
+Attribution: Formula 1 results data from F1DB (CC BY 4.0). Check the upstream licence of any file before reusing it outside this project. Nothing in the repository contains personal data beyond the author's public name and GitHub username.
+
 ## Repository structure
 ```
 BEYOND-THE-GRID/
@@ -70,7 +80,7 @@ BEYOND-THE-GRID/
 ├── data/            README.md (download instructions); processed/results.csv; raw/ and verify/ are git-ignored and downloaded
 ├── src/             pipeline: download, verify, clean, features, analyses A to D, figures, site, reports; run_all.py
 ├── tests/           test_no_leakage.py, check_links.py
-├── notebooks/       beyond_the_grid.ipynb (executed)
+├── notebooks/       beyond_the_grid.ipynb (executed) and beyond_the_grid_report.html (standalone export)
 ├── results/         CSV and JSON outputs of every analysis, including audit_*.csv
 ├── figures/         PNG figures
 ├── presentation/    BEYOND_THE_GRID.pptx and .pdf, script.md, build_deck.js and its inputs
@@ -80,7 +90,7 @@ BEYOND-THE-GRID/
 ```
 
 ## Installation
-Python 3.10 or newer (tested with 3.12; exact tested versions are in `requirements-lock.txt`).
+**Python:** tested with 3.12 (3.10 or newer is expected to work but was not tested). **Packages:** `requirements.txt` (numpy, pandas, scipy, scikit-learn, statsmodels, matplotlib, requests, plus nbformat, nbclient and ipykernel for the notebook); the exact tested versions are in `requirements-lock.txt` (`pip install -r requirements-lock.txt` for an exact environment). Exporting the notebook also needs `nbconvert` (`pip install nbconvert`), which is not in `requirements.txt`.
 ```bash
 git clone https://github.com/Aayushx9/BEYOND-THE-GRID.git
 cd BEYOND-THE-GRID
@@ -98,7 +108,22 @@ python tests/check_links.py           # checks relative links and referenced fil
 ```
 Add `--skip-download` to reuse `data/raw/` and `data/verify/`. Runs are seeded and reproduce the committed `results/` files. `run_all.py` regenerates `README.md` from the results using `src/build_readme.py`, which overwrites this hand-edited version, so edit that script as well if you want changes to persist.
 
-**Notebook** (requires `jupyter` or `nbclient`): open `notebooks/beyond_the_grid.ipynb` after the pipeline has run, or re-execute it with `jupyter nbconvert --to notebook --execute --inplace notebooks/beyond_the_grid.ipynb` from the `notebooks/` folder.
+**Notebook** (requires `jupyter` or `nbclient`): open `notebooks/beyond_the_grid.ipynb` after the pipeline has run, or re-execute it with `jupyter nbconvert --to notebook --execute --inplace notebooks/beyond_the_grid.ipynb` from the `notebooks/` folder. **Readable export:** `jupyter nbconvert --to html notebooks/beyond_the_grid.ipynb --output beyond_the_grid_report.html` (run from the repository root, writes into `notebooks/`). A PDF export (`--to pdf`) failed in the environment used here because the LaTeX installation lacked required packages (`ulem.sty`) and no headless browser was available for `--to webpdf`, so the HTML report is the standalone export.
+
+### Random seeds
+Every seed in the code, verified against the source. Everything else (linear models, ridge with unshuffled grouped CV, mixed models) is deterministic, and no global seed is set.
+
+| Seed / random_state | Location | Purpose |
+|---|---|---|
+| 42 | `src/analysis_a_expected_vs_actual.py`, `paired(..., seed=42)` (line 65) | Paired race-cluster bootstrap of RMSE and MAE differences (2,000 resamples) |
+| 0 | `src/analysis_a_expected_vs_actual.py`, `HistGradientBoostingRegressor(random_state=0)` (line 42) | Gradient boosting model |
+| 7 | `src/analysis_a_residuals.py`, `season_bootstrap(..., seed=7)` (line 15) | Season-cluster bootstrap for driver residual intervals, unadjusted and Bonferroni-adjusted (4,000 resamples) |
+| 11 | `src/analysis_b_teammates.py`, `default_rng(11)` (line 51) | Bootstrap intervals for career teammate qualifying edge |
+| 3 | `src/analysis_c_circuits.py`, `default_rng(3)` (line 41) | Permutation test of circuit slope spread (500 permutations) |
+| 5 | `src/analysis_c_circuits.py`, `default_rng(5)` (line 59) | Within-season permutation null for driver and constructor specialists (200 permutations) |
+| 1 | `src/make_figures.py`, `default_rng(1)` (line 75) | Horizontal jitter in the chaos scatter figure only |
+| 0 | `tests/test_no_leakage.py`, `default_rng(0)` (line 12) | Scrambling of outcomes in the leakage tests |
+| 1 | `notebooks/beyond_the_grid.ipynb`, `df.sample(8, random_state=1)` | Display of eight example rows only |
 
 **Slide deck** (Node 18 or newer; LibreOffice only for the PDF):
 ```bash
